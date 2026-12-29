@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Checkout | The Daily Brew</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header><a class="logo" href="index.html">The Daily Brew</a><a href="index.html#cart">Back to cart</a></header>
+<main>
+<section id="pay-view" class="split">
+ <form id="pay" novalidate>
+  <h2 class="wide">Checkout</h2>
+  <label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+  <label>Mobile<input name="phone" type="tel" autocomplete="tel" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></label>
+  <label class="wide">Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+  <label class="wide">Order type<select name="type"><option>Pickup</option><option>Delivery</option></select></label>
+  <label class="wide" id="addr" hidden>Delivery address<textarea name="address" rows="3" maxlength="300" minlength="10"></textarea></label>
+  <label class="wide">Special instructions<textarea name="notes" rows="2" maxlength="300"></textarea></label>
+  <button class="btn wide">Pay Now</button>
+  <p class="wide status" role="alert"></p>
+ </form>
+ <aside><h3>Your order</h3><ul class="lines" id="lines"></ul><div id="totals"></div></aside>
+</section>
+<section id="result" hidden aria-live="polite"></section>
+</main>
+<script src="js/menu.js"></script><script src="js/cart.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/checkout.js"></script>
+</body></html>
